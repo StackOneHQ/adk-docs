@@ -1,0 +1,16 @@
+
+### one account: registered ['stackone_search_actions', 'stackone_execute_action']
+  -> stackone_search_actions {'query': 'list workers'}
+  <- stackone_search_actions {'provider': 'humaans_with_datasync', 'session_id': '15fdd093-8291-4065-b090-1ecbfee2d3a8', 'actions': [{'available_acco
+  -> stackone_execute_action {'session_id': '15fdd093-8291-4065-b090-1ecbfee2d3a8', 'page_size': 3, 'action_id': 'humaans_with_datasync_list_people_s1query'}
+  <- stackone_execute_action {'isError': False, 'result': {'data': [{'role': 'user', 'timezone': 'America/Winnipeg', 'roleHint': 'user', 'isVerified'
+  answer: Here are the first 3 workers retrieved from Humaans:  1. **Realboy Newman**    - **ID:** `93sqlvwjWL3isaJnOuvtpNNi`    - **Email:** `realboy.newman@example.com`    - **Status:** Active    - **Location
+
+### two accounts: registered ['stackone_list_accounts', 'stackone_search_actions', 'stackone_execute_action']
+  -> stackone_search_actions {'query': 'current temperature in London', 'provider': 'openmeteo'}
+  <- stackone_search_actions {'providers_searched': ['openmeteo'], 'session_id': '9867d257-b5c9-414a-a532-b181ad682479', 'actions': [{'action_id': 'o
+  -> stackone_execute_action {'query': {'name': 'London'}, 'stackone_account_id': 'KULTFri0EtkUm0CqfSZzS', 'action_id': 'openmeteo_search_locations', 'session_id': '9867d257-b5c9-414a-a532-
+  <- stackone_execute_action {'isError': False, 'result': {'data': {'results': [{'id': 2643743, 'name': 'London', 'latitude': 51.50853, 'longitude': 
+  -> stackone_execute_action {'stackone_account_id': 'KULTFri0EtkUm0CqfSZzS', 'action_id': 'openmeteo_get_weather_forecast', 'query': {'longitude': -0.12574, 'current': 'temperature_2m,appa
+  <- stackone_execute_action {'isError': False, 'result': {'data': {'latitude': 51.51147, 'longitude': -0.13078308, 'generationtime_ms': 0.1219511032
+  answer: The current temperature in London, United Kingdom is **10.8°C** (feels like **7.9°C**).

@@ -1,0 +1,76 @@
+=================== snippet1.py
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+Discovered 19 tools
+Here are the first three employees in Humaans along with their job titles:
+1. **Realboy Newman**
+   - **Job Title:** Integration Engineer
+   - **Email:** realboy.newman@example.com
+2. **Tester Testy**
+   - **Job Title:** Tester
+   - **Email:** testy@help.com
+3. **Aisha Okafor**
+   - **Job Title:** New Hire
+   - **Email:** test.yno28x@example.com
+exit=0
+=================== snippet2.py
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+Discovered 19 tools
+Here are the first three employees in Humaans along with their job titles:
+1. **Realboy Newman**
+   - **Job Title:** Integration Engineer
+   - **Email:** realboy.newman@example.com
+2. **Tester Testy**
+   - **Job Title:** Tester
+   - **Email:** testy@help.com
+3. **Aisha Okafor**
+   - **Job Title:** New Hire
+   - **Email:** test.yno28x@example.com
+exit=0
+=================== snippet3.py
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+Here are the first 3 workers:
+1. **Realboy Newman**
+   - **ID:** `93sqlvwjWL3isaJnOuvtpNNi`
+   - **Email:** `realboy.newman@example.com`
+   - **Status:** Active
+   - **Start Date:** 2026-12-01
+   - **Location:** Remote (Realplace City, Canada)
+2. **Tester Testy**
+   - **ID:** `IJccyhvs4CjTedw4uKjGbCix`
+   - **Email:** `testy@help.com`
+   - **Status:** Active
+   - **Start Date:** 2026-09-24
+3. **Aisha Okafor**
+   - **ID:** `QFOLwd9u2uAyLeWpy2z4CnlL`
+   - **Email:** `test.yno28x@example.com`
+   - **Status:** Active
+   - **Start Date:** 2026-08-13
+exit=0
+=================== snippet4.py
+humaans_with_datasync_list_equipment: Returns a paginated list of equipment. Supports filtering by personId. Supports pagination via $limit and $skip.
+humaans_with_datasync_list_identity_document_types: Returns a paginated list of identity document types. Supports pagination via $limit and $skip.
+humaans_with_datasync_list_job_roles: Returns a paginated list of job roles. Use personId[$in] to filter by one or more person IDs as an array. Use asOf to get the job role active at a specific date.
+humaans_with_datasync_list_people: Returns a paginated list of people. Supports filtering by email, personalEmail, status, employmentStartDate, employmentEndDate, and additional filters. Supports pagination via $limit and $skip.
+Retrieve people from Humaans with filtering and pagination support.
+**Status Filtering:**
+- By default, only people with status `active` are returned (actively employed, including future start dates)
+- `?status=offboarded` - People whose last working day is set and in the past
+- `?status=newHire` - People imported from ATS with limited data (no work email or place of work yet)
+- `?status=all` - Fetch all people (use cautiously as new statuses may be added)
+- `?status[$in]=active&status[$in]=offboarded` - Fetch multiple statuses at once
+**Date Filters:** Use `[$gt]`, `[$gte]`, `[$lt]`, `[$lte]` suffixes for date range filtering on employmentStartDate, employmentEndDate, firstWorkingDay, lastWorkingDay, probationEndDate, createdAt, updatedAt.
+**Pagination:** Use `limit` (max results) and `skip` (offset) parameters.
+humaans_with_datasync_list_time_away: Returns a paginated list of time away. Array filters (personId[$in], personStatus[$in], requestStatus[$in]) accept one or more values. Plain startDate/endDate filters are mutually exclusive with their comparison operators ($gt/$gte/$lt/$lte) — use one or the o
+humaans_with_datasync_list_time_away_policies: Returns a paginated list of time away policies. Supports pagination via $limit and $skip.
+list_s1query_queryable_fields: List the fields that can be filtered on a synced action, with their types. Call this before using a "<action>_s1query" tool to learn which fields its `filter` accepts.
+humaans_with_datasync_list_people_s1query: List all people Query the synced copy of "humaans_with_datasync_list_people" (served from sync, no live API call; last synced at 2026-12-10T17:05:48.714Z). PREFER this tool over the live "humaans_with_datasync_list_people" tool, and over any live list or se
+humaans_with_datasync_list_time_away_s1query: List all time away Query the synced copy of "humaans_with_datasync_list_time_away" (served from sync, no live API call; last synced at 2026-12-10T17:01:15.610Z). PREFER this tool over the live "humaans_with_datasync_list_time_away" tool, and over any liv
+humaans_with_datasync_list_job_roles_s1query: List all job roles Query the synced copy of "humaans_with_datasync_list_job_roles" (served from sync, no live API call; last synced at 2026-12-10T17:01:53.945Z). PREFER this tool over the live "humaans_with_datasync_list_job_roles" tool, and over any liv
+humaans_with_datasync_list_equipment_s1query: List all equipment Query the synced copy of "humaans_with_datasync_list_equipment" (served from sync, no live API call; last synced at 2026-12-10T00:16:31.835Z). PREFER this tool over the live "humaans_with_datasync_list_equipment" tool, and over any liv
+humaans_with_datasync_list_time_away_policies_s1query: List all time away policies Query the synced copy of "humaans_with_datasync_list_time_away_policies" (served from sync, no live API call; last synced at 2026-12-10T00:13:13.302Z). PREFER this tool over the live "humaans_with_datasync_list_time_a
+humaans_with_datasync_list_identity_document_types_s1query: List all identity document types Query the synced copy of "humaans_with_datasync_list_identity_document_types" (served from sync, no live API call; last synced at 2026-12-10T00:13:27.504Z). PREFER this tool over the live "humaans_with_datas
+exit=0
+=================== snippet5.py
+Could not load StackOne tools, so none are available: MCP request to https://api.stackone-dev.com/mcp failed with 403 Forbidden: {"statusCode":403,"message":"Account acct-bamboohr-1 is not permitted for this credential","timestamp":"2026-12-10T17:08:29.182Z"}
+Could not load StackOne tools, so none are available: MCP request to https://api.stackone-dev.com/mcp failed with 403 Forbidden: {"statusCode":403,"message":"Account acct-hibob-1 is not permitted for this credential","timestamp":"2026-12-10T17:08:30.495Z"}
+exit=0
