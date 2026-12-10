@@ -13,17 +13,35 @@ catalog_tags: ["connectors"]
 
 The [StackOne ADK Plugin](https://github.com/StackOneHQ/stackone-adk-plugin)
 connects your ADK agent to hundreds of providers through
-[StackOne's](https://stackone.com) unified AI Integration gateway. Instead of manually defining tool functions for each API, this plugin dynamically discovers available tools from your connected providers and exposes them as native tools in ADK. It supports Human Resources Information Systems (HRIS), Applicant Tracking Systems (ATS), Customer Relationship Management (CRM), productivity and scheduling tools, and many more [integrations](https://www.stackone.com/connectors).
+[StackOne's](https://stackone.com) unified AI Integration gateway. Instead of
+manually defining tool functions for each API, this plugin dynamically discovers
+available tools from your connected providers and exposes them as native tools
+in ADK. It supports Human Resources Information Systems (HRIS), Applicant
+Tracking Systems (ATS), Customer Relationship Management (CRM), productivity and
+scheduling tools, and many more
+[integrations](https://www.stackone.com/connectors).
 
 ## Use cases
 
-- **Sales and Revenue Operations**: Build agents that find leads in your CRM (e.g. HubSpot, Salesforce), enrich contact data, draft personalized outreach, and log activity back, all within one conversation.
+- **Sales and Revenue Operations**: Build agents that find leads in your CRM
+  (e.g. HubSpot, Salesforce), enrich contact data, draft personalized outreach,
+  and log activity back, all within one conversation.
 
-- **People Operations**: Create agents that screen candidates in your ATS (e.g. Greenhouse, Ashby), check availability in your calendar tool (e.g. Google Calendar, Calendly), collect interview scorecards, move applicants through pipeline stages, and automate onboarding into your HRIS (e.g. BambooHR, Workday), covering the full employee lifecycle without manual intervention.
+- **People Operations**: Create agents that screen candidates in your ATS (e.g.
+  Greenhouse, Ashby), check availability in your calendar tool (e.g. Google
+  Calendar, Calendly), collect interview scorecards, move applicants through
+  pipeline stages, and automate onboarding into your HRIS (e.g. BambooHR,
+  Workday), covering the full employee lifecycle without manual intervention.
 
-- **Marketing Automation**: Build campaign agents that sync audience segments from your CRM to your email platform (e.g. Mailchimp, Klaviyo), trigger email sequences, and report on engagement metrics across channels.
+- **Marketing Automation**: Build campaign agents that sync audience segments
+  from your CRM to your email platform (e.g. Mailchimp, Klaviyo), trigger email
+  sequences, and report on engagement metrics across channels.
 
-- **Product Delivery**: Create agents that triage incoming feedback from your support tools (e.g. Intercom, Zendesk, Slack), prioritize and create issues in your project management tool (e.g. Linear, Jira), and resolve incidents using insights from an observability platform (e.g. PagerDuty, Datadog), uniting product research, delivery, and reliability in a single workflow.
+- **Product Delivery**: Create agents that triage incoming feedback from your
+  support tools (e.g. Intercom, Zendesk, Slack), prioritize and create issues in
+  your project management tool (e.g. Linear, Jira), and resolve incidents using
+  insights from an observability platform (e.g. PagerDuty, Datadog), uniting
+  product research, delivery, and reliability in a single workflow.
 
 ## Prerequisites
 
@@ -57,7 +75,8 @@ uv add stackone-adk
     export GOOGLE_API_KEY="your-google-api-key"
     ```
 
-    Once `STACKONE_API_KEY` is set, the plugin automatically reads it and discovers your connected accounts.
+    Once `STACKONE_API_KEY` is set, the plugin automatically reads it and
+    discovers the active shared accounts on that key.
 
 === "Python"
 
@@ -187,16 +206,16 @@ Registering every tool definition with the model has three costs:
 This mode keeps the registered tool count fixed regardless of catalog size,
 for up to 50 accounts in scope:
 
-- `stackone_search_actions`: takes a natural-language `query` and returns
-  ranked actions, each with its `action_id`, `input_schema`, an
-  `example_request`, and the accounts it can run on.
-- `stackone_execute_action`: runs one action by `action_id`, with arguments
-  nested under `path`, `query`, and `body` as the `example_request` shows.
-  When the action's connector is linked on more than one account, the model
-  passes the chosen one as `stackone_account_id`.
-- `stackone_list_accounts`: lists the accounts in scope so the model can
-  resolve an account name to its ID. The plugin registers it only when more
-  than one account is in scope.
+- **Search:** The `stackone_search_actions` tool takes a natural-language
+  `query` and returns ranked actions, each with its `action_id`,
+  `input_schema`, an `example_request`, and the accounts it can run on.
+- **Execute:** The `stackone_execute_action` tool runs one action by
+  `action_id`, with arguments nested under `path`, `query`, and `body` as the
+  `example_request` shows. When the action's connector is linked on more than
+  one account, the model passes the chosen one as `stackone_account_id`.
+- **List accounts:** The `stackone_list_accounts` tool lists the accounts in
+  scope so the model can resolve an account name to its ID. The plugin
+  registers it only when more than one account is in scope.
 
 This mode requires `stackone-adk>=0.3.0`.
 
@@ -276,7 +295,8 @@ To list discovered tools:
 ```python
 from stackone_adk import StackOnePlugin
 
-plugin = StackOnePlugin(account_id="YOUR_ACCOUNT_ID") # Optional: omit to use all connected accounts
+# account_id is optional: omit it to use all shared accounts on the API key
+plugin = StackOnePlugin(account_id="YOUR_ACCOUNT_ID")
 for tool in plugin.get_tools():
     print(f"{tool.name}: {tool.description}")
 ```
@@ -306,7 +326,7 @@ For the complete list of supported providers, visit the
 Parameter | Type | Default | Description
 --------- | ---- | ------- | -----------
 `api_key` | `str | None` | `None` | StackOne API key. Falls back to `STACKONE_API_KEY` env var.
-`account_id` | `str | None` | `None` | Default account ID for all tools. With no `account_id` or `account_ids`, the plugin uses every active account the API key has access to.
+`account_id` | `str | None` | `None` | Default account ID for all tools. With no `account_id` or `account_ids`, the plugin uses every active shared account on the API key.
 `base_url` | `str | None` | `None` | API URL override. Falls back to the `STACKONE_BASE_URL` env var, then to `https://api.stackone.com`.
 `plugin_name` | `str` | `"stackone_plugin"` | Plugin identifier for ADK.
 `providers` | `list[str] | None` | `None` | Filter by provider names (e.g., `["calendly", "hibob"]`).
