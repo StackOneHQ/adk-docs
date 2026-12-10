@@ -1,30 +1,24 @@
 =================== snippet1.py
 Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
 Discovered 19 tools
-Here are the first three employees in Humaans along with their job titles:
+Here are the first 3 employees in Humaans along with their job titles:
 1. **Realboy Newman**
    - **Job Title:** Integration Engineer
-   - **Email:** realboy.newman@example.com
+   - **Email:** `realboy.newman@example.com`
 2. **Tester Testy**
    - **Job Title:** Tester
-   - **Email:** testy@help.com
+   - **Email:** `testy@help.com`
 3. **Aisha Okafor**
    - **Job Title:** New Hire
-   - **Email:** test.yno28x@example.com
+   - **Email:** `test.yno28x@example.com`
 exit=0
 =================== snippet2.py
 Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
 Discovered 19 tools
-Here are the first three employees in Humaans along with their job titles:
-1. **Realboy Newman**
-   - **Job Title:** Integration Engineer
-   - **Email:** realboy.newman@example.com
-2. **Tester Testy**
-   - **Job Title:** Tester
-   - **Email:** testy@help.com
-3. **Aisha Okafor**
-   - **Job Title:** New Hire
-   - **Email:** test.yno28x@example.com
+Here are the first 3 employees in Humaans along with their job titles:
+1. **Realboy Newman** – Integration Engineer
+2. **Tester Testy** – Tester
+3. **Aisha Okafor** – New Hire
 exit=0
 =================== snippet3.py
 Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
@@ -33,18 +27,23 @@ Here are the first 3 workers:
    - **ID:** `93sqlvwjWL3isaJnOuvtpNNi`
    - **Email:** `realboy.newman@example.com`
    - **Status:** Active
-   - **Start Date:** 2026-12-01
+   - **Role:** User
+   - **Employment Start Date:** 2026-12-01
    - **Location:** Remote (Realplace City, Canada)
 2. **Tester Testy**
    - **ID:** `IJccyhvs4CjTedw4uKjGbCix`
    - **Email:** `testy@help.com`
    - **Status:** Active
-   - **Start Date:** 2026-09-24
+   - **Role:** User
+   - **Employment Start Date:** 2026-09-24
+   - **Location ID:** `vCk3rtmpg1BwSD3CWcIYeo1A`
 3. **Aisha Okafor**
    - **ID:** `QFOLwd9u2uAyLeWpy2z4CnlL`
    - **Email:** `test.yno28x@example.com`
    - **Status:** Active
-   - **Start Date:** 2026-08-13
+   - **Role:** User
+   - **Employment Start Date:** 2026-08-13
+   - **Location ID:** `hPIY9uuqY2o74tAhIGFHnUKS`
 exit=0
 =================== snippet4.py
 humaans_with_datasync_list_equipment: Returns a paginated list of equipment. Supports filtering by personId. Supports pagination via $limit and $skip.
@@ -71,6 +70,6 @@ humaans_with_datasync_list_time_away_policies_s1query: List all time away polici
 humaans_with_datasync_list_identity_document_types_s1query: List all identity document types Query the synced copy of "humaans_with_datasync_list_identity_document_types" (served from sync, no live API call; last synced at 2026-12-10T00:13:27.504Z). PREFER this tool over the live "humaans_with_datas
 exit=0
 =================== snippet5.py
-Could not load StackOne tools, so none are available: MCP request to https://api.stackone-dev.com/mcp failed with 403 Forbidden: {"statusCode":403,"message":"Account acct-bamboohr-1 is not permitted for this credential","timestamp":"2026-12-10T17:08:29.182Z"}
-Could not load StackOne tools, so none are available: MCP request to https://api.stackone-dev.com/mcp failed with 403 Forbidden: {"statusCode":403,"message":"Account acct-hibob-1 is not permitted for this credential","timestamp":"2026-12-10T17:08:30.495Z"}
+Could not load StackOne tools, so none are available: MCP request to https://api.stackone-dev.com/mcp failed with 403 Forbidden: {"statusCode":403,"message":"Account acct-bamboohr-1 is not permitted for this credential","timestamp":"2026-12-10T17:14:50.077Z"}
+Could not load StackOne tools, so none are available: MCP request to https://api.stackone-dev.com/mcp failed with 403 Forbidden: {"statusCode":403,"message":"Account acct-hibob-1 is not permitted for this credential","timestamp":"2026-12-10T17:14:51.470Z"}
 exit=0
