@@ -1,6 +1,6 @@
 ---
 catalog_title: StackOne
-catalog_description: Connect agents to 200+ SaaS providers
+catalog_description: Connect agents to 770+ SaaS apps through one plugin
 catalog_icon: /integrations/assets/stackone.png
 catalog_tags: ["connectors"]
 ---
@@ -17,16 +17,17 @@ connects your ADK agent to hundreds of providers through
 
 ## Use cases
 
-- **Sales and Revenue Operations**: Build agents that find leads in your CRM (e.g. HubSpot, Salesforce), enrich contact data, draft personalized outreach, and log activity back — all within one conversation.
+- **Sales and Revenue Operations**: Build agents that find leads in your CRM (e.g. HubSpot, Salesforce), enrich contact data, draft personalized outreach, and log activity back, all within one conversation.
 
-- **People Operations**: Create agents that screen candidates in your ATS (e.g. Greenhouse, Ashby), check availability in your calendar tool (e.g. Google Calendar, Calendly), collect interview scorecards, move applicants through pipeline stages, and automate onboarding into your HRIS (e.g. BambooHR, Workday) — covering the full employee lifecycle without manual intervention.
+- **People Operations**: Create agents that screen candidates in your ATS (e.g. Greenhouse, Ashby), check availability in your calendar tool (e.g. Google Calendar, Calendly), collect interview scorecards, move applicants through pipeline stages, and automate onboarding into your HRIS (e.g. BambooHR, Workday), covering the full employee lifecycle without manual intervention.
 
 - **Marketing Automation**: Build campaign agents that sync audience segments from your CRM to your email platform (e.g. Mailchimp, Klaviyo), trigger email sequences, and report on engagement metrics across channels.
 
-- **Product Delivery**: Create agents that triage incoming feedback from your support tools (e.g. Intercom, Zendesk, Slack), prioritize and create issues in your project management tool (e.g. Linear, Jira), and resolve incidents using insights from an observability platform (e.g. PagerDuty, Datadog) — uniting product research, delivery, and reliability in a single workflow.
+- **Product Delivery**: Create agents that triage incoming feedback from your support tools (e.g. Intercom, Zendesk, Slack), prioritize and create issues in your project management tool (e.g. Linear, Jira), and resolve incidents using insights from an observability platform (e.g. PagerDuty, Datadog), uniting product research, delivery, and reliability in a single workflow.
 
 ## Prerequisites
 
+- Python 3.11 or later
 - A [StackOne account](https://app.stackone.com) with at least one connected
   provider
 - A StackOne API key from the
@@ -167,10 +168,10 @@ uv add stackone-adk
 
 ## Search and execute mode
 
-With `mode="search_and_execute"`, the plugin registers exactly two tools,
-`tool_search` and `tool_execute`. The model uses them at runtime to discover
-the right StackOne tool and invoke it, instead of seeing the full catalog
-upfront.
+With `mode="search_and_execute"`, the plugin registers StackOne's search and
+execute tools instead of one tool per action. The model uses them at runtime
+to find the right StackOne action and run it, instead of seeing the full
+catalog upfront.
 
 Registering every tool definition with the model has three costs:
 
@@ -183,11 +184,21 @@ Registering every tool definition with the model has three costs:
   candidate set grows, since the model has more near-duplicates to
   disambiguate.
 
-This mode keeps the registered tool count at two regardless of catalog size.
-The model resolves the right tool through a natural-language query at
-runtime.
+This mode keeps the registered tool count fixed regardless of catalog size,
+for up to 50 accounts in scope:
 
-This mode requires `stackone-adk>=0.2.0`.
+- `stackone_search_actions`: takes a natural-language `query` and returns
+  ranked actions, each with its `action_id`, `input_schema`, an
+  `example_request`, and the accounts it can run on.
+- `stackone_execute_action`: runs one action by `action_id`, with arguments
+  nested under `path`, `query`, and `body` as the `example_request` shows.
+  When the action's connector is linked on more than one account, the model
+  passes the chosen one as `stackone_account_id`.
+- `stackone_list_accounts`: lists the accounts in scope so the model can
+  resolve an account name to its ID. The plugin registers it only when more
+  than one account is in scope.
+
+This mode requires `stackone-adk>=0.3.0`.
 
 === "Python"
 
@@ -204,7 +215,6 @@ This mode requires `stackone-adk>=0.2.0`.
         plugin = StackOnePlugin(
             mode="search_and_execute",
             account_ids=["YOUR_ACCOUNT_ID"],
-            search={"method": "auto", "top_k": 10},
         )
 
         agent = Agent(
@@ -213,10 +223,11 @@ This mode requires `stackone-adk>=0.2.0`.
             description="Connects to multiple SaaS providers through StackOne.",
             instruction=(
                 "You are an assistant powered by StackOne. To answer the "
-                "user's request, first call tool_search with a short query "
-                "to find the right action, then call tool_execute with the "
-                "chosen tool name and parameters that match the schema "
-                "returned by tool_search."
+                "user's request, first call stackone_search_actions with a "
+                "short query to find the right action, then call "
+                "stackone_execute_action with the chosen action_id and "
+                "arguments that follow the example_request returned by "
+                "stackone_search_actions."
             ),
             tools=plugin.get_tools(),
         )
@@ -243,11 +254,15 @@ This mode requires `stackone-adk>=0.2.0`.
     asyncio.run(main())
     ```
 
-The model first calls `tool_search` with a natural-language query and receives
-a short list of candidate tools, each with its name, description, and
-parameter schema. The model then calls `tool_execute` with the selected tool
-name and parameters that match the schema. Both calls route through StackOne's
-AI Integration Gateway via the SDK.
+The model first calls `stackone_search_actions` with a natural-language query
+and receives a short list of candidate actions. The model then calls
+`stackone_execute_action` with the selected `action_id` and arguments that
+match its schema. Search runs on StackOne's servers, and both calls go through
+StackOne's MCP endpoint via the SDK.
+
+In this mode, the `actions` filter is ignored because the model's search query
+selects the actions. The `providers` and `account_ids` filters still scope
+which accounts the tools span.
 
 ## Available tools
 
@@ -259,6 +274,8 @@ tools depend on which SaaS providers you have connected in your
 To list discovered tools:
 
 ```python
+from stackone_adk import StackOnePlugin
+
 plugin = StackOnePlugin(account_id="YOUR_ACCOUNT_ID") # Optional: omit to use all connected accounts
 for tool in plugin.get_tools():
     print(f"{tool.name}: {tool.description}")
@@ -279,8 +296,8 @@ LMS & Learning | 360Learning, Docebo, Go1, Cornerstone, LinkedIn Learning
 Commerce | Shopify, BigCommerce, WooCommerce, Etsy
 Developer Tools | GitHub, GitLab, Twilio
 
-For a complete list of 200+ supported providers, visit the
-[StackOne integrations page](https://www.stackone.com/connectors).
+For the complete list of supported providers, visit the
+[StackOne connectors page](https://www.stackone.com/connectors).
 
 ## Configuration
 
@@ -289,14 +306,13 @@ For a complete list of 200+ supported providers, visit the
 Parameter | Type | Default | Description
 --------- | ---- | ------- | -----------
 `api_key` | `str | None` | `None` | StackOne API key. Falls back to `STACKONE_API_KEY` env var.
-`account_id` | `str | None` | `None` | Default account ID for all tools.
-`base_url` | `str | None` | `None` | API URL override (default: `https://api.stackone.com`).
+`account_id` | `str | None` | `None` | Default account ID for all tools. With no `account_id` or `account_ids`, the plugin uses every active account the API key has access to.
+`base_url` | `str | None` | `None` | API URL override. Falls back to the `STACKONE_BASE_URL` env var, then to `https://api.stackone.com`.
 `plugin_name` | `str` | `"stackone_plugin"` | Plugin identifier for ADK.
 `providers` | `list[str] | None` | `None` | Filter by provider names (e.g., `["calendly", "hibob"]`).
-`actions` | `list[str] | None` | `None` | Filter by action patterns using glob syntax.
+`actions` | `list[str] | None` | `None` | Filter by action patterns using glob syntax. Ignored when `mode="search_and_execute"`.
 `account_ids` | `list[str] | None` | `None` | Scope tools to specific connected account IDs.
-`mode` | `Literal["search_and_execute"] | None` | `None` | Tool registration strategy. With `None`, every discovered tool is registered with the agent. With `"search_and_execute"`, the plugin registers two tools (`tool_search` and `tool_execute`), and the model selects and invokes tools at runtime.
-`search` | `SearchConfig | None` | `None` | Search backend configuration forwarded to `StackOneToolSet`. Takes effect when `mode="search_and_execute"`. Defaults to `{"method": "auto"}` in that mode.
+`mode` | `Literal["search_and_execute"] | None` | `None` | Tool registration strategy. With `None`, every discovered tool is registered with the agent. With `"search_and_execute"`, the plugin registers StackOne's search and execute tools, and the model finds and runs actions at runtime.
 `execute` | `ExecuteToolsConfig | None` | `None` | Execution configuration forwarded to `StackOneToolSet`.
 `timeout` | `float` | `180.0` | Per-request timeout in seconds for HTTP calls (account discovery and tool execution). Increase for slow connectors.
 
